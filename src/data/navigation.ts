@@ -33,6 +33,10 @@ export const mainNavigation: NavigationItem[] = [
     label: 'Audits',
     href: '/audits',
   },
+  {
+    label: 'Projects',
+    href: '/projects',
+  },
 ];
 
 export const footerNavigation = {
@@ -67,6 +71,7 @@ export const footerNavigation = {
       links: [
         { label: 'Budget 2027', href: '/budget' },
         { label: 'COA Audits', href: '/audits' },
+        { label: 'DPWH Projects', href: '/projects' },
         { label: 'Open Data', href: 'https://data.gov.ph' },
         { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
         {
