@@ -47,58 +47,48 @@ export const mainNavigation: NavigationItem[] = [
   },
 ];
 
+// Layout follows bettersolano.org's footer: brand, two link columns, then
+// the cost-and-contribute column.
 export const footerNavigation = {
   mainSections: [
     {
-      title: 'About',
+      title: 'Quick Links',
       links: [
         { label: 'About the Portal', href: '/about' },
-        // { label: 'Privacy Policy', href: '/privacy' },
-        // { label: 'Terms of Use', href: '/terms' },
-        { label: 'Accessibility', href: '/accessibility' },
-        { label: 'Contact Us', href: '/about' },
-        { label: 'Community Discord', href: '/discord' },
-      ],
-    },
-    {
-      title: 'Services',
-      links: [
         { label: 'All Services', href: '/services' },
-        ...(servicesData.categories as Category[])
-          .slice(0, 6)
-          .map(category => ({
-            label: category.category,
-            href: `/services/${category.slug}`,
-          })),
-        { label: 'Hotlines', href: '/philippines/hotlines' },
-        { label: 'Holidays', href: '/philippines/holidays' },
-      ],
-    },
-    {
-      title: 'Government',
-      links: [
         { label: 'Budget 2027', href: '/budget' },
         { label: 'COA Audits', href: '/audits' },
         { label: 'DPWH Projects', href: '/projects' },
         { label: 'Procurement', href: '/procurement' },
         { label: 'Elected Officials', href: '/officials' },
-        { label: 'Open Data', href: 'https://data.gov.ph' },
-        { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
         {
-          label: 'Contact Center',
-          href: 'https://contactcenterngbayan.gov.ph',
-        },
-        {
-          label: 'Official Gazette',
-          href: 'https://www.officialgazette.gov.ph',
+          label: "Citizen's Charter",
+          href: 'https://drive.google.com/file/d/1EapQs5yUxjG8LqlXJ2f6MTpmZPC9cl5-/view',
         },
       ],
     },
+    {
+      title: 'Resources',
+      links: [
+        { label: 'Open Data Philippines', href: 'https://data.gov.ph' },
+        { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
+        {
+          label: 'Full Disclosure Policy Portal',
+          href: 'https://fdpp.dilg.gov.ph/fdpp/report',
+        },
+        {
+          label: 'Carigara Business Permits Online',
+          href: 'https://bpbc.ibpls.com/carigaraleyte/login',
+        },
+        {
+          label: "Mayor's Office Facebook",
+          href: 'https://www.facebook.com/ed13ong',
+        },
+        { label: 'BLGF Portal', href: 'https://blgf.gov.ph/' },
+        { label: 'CMCI DTI Portal', href: 'https://cmci.dti.gov.ph/' },
+      ],
+    },
   ],
-  socialLinks: [
-    { label: 'Facebook', href: 'https://facebook.com/govph' },
-    { label: 'Twitter', href: 'https://twitter.com/govph' },
-    { label: 'Instagram', href: 'https://instagram.com/govph' },
-    { label: 'YouTube', href: 'https://youtube.com/govph' },
-  ],
+  repo: 'https://github.com/severinolorillajr/bettercarigara',
+  facebook: 'https://www.facebook.com/bettercarigara.org/',
 };
