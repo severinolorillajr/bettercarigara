@@ -1,9 +1,18 @@
 import React from 'react';
-import { Boxes, Facebook, Github } from 'lucide-react';
+import {
+  Boxes,
+  Facebook,
+  Github,
+  HeartHandshake,
+  MessageCircle,
+} from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { footerNavigation } from '../../data/navigation';
 import { version } from '../../../package.json';
+
+// ponytail: lucide has no Discord logo, so a chat bubble stands in.
+const ICONS = { Facebook, Discord: MessageCircle, GitHub: Github };
 
 const linkClass =
   'block text-[13px] text-white/80 hover:text-white transition-colors';
@@ -48,25 +57,22 @@ const Footer: React.FC = () => {
               services, programs, and public funds of LGU Carigara.
             </p>
             <div className="flex gap-3">
-              {[
-                {
-                  label: 'Facebook',
-                  href: footerNavigation.facebook,
-                  Icon: Facebook,
-                },
-                { label: 'GitHub', href: footerNavigation.repo, Icon: Github },
-              ].map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 text-white/70 hover:bg-blue-600 hover:text-white hover:-translate-y-0.5 transition"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
+              {footerNavigation.socialLinks.map(({ label, href }) => {
+                const Icon = ICONS[label as keyof typeof ICONS];
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 text-white/70 hover:bg-blue-600 hover:text-white hover:-translate-y-0.5 transition"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -93,14 +99,28 @@ const Footer: React.FC = () => {
               Cost to the People of Carigara ={' '}
               <span className="font-bold text-emerald-400">₱0</span>
             </div>
-            <a
-              href={footerNavigation.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-[13px] text-white/70 hover:bg-white/10 hover:text-white transition"
-            >
-              <Github className="h-4 w-4" /> Contribute code with us
-            </a>
+            {[
+              {
+                href: footerNavigation.volunteer,
+                Icon: HeartHandshake,
+                text: 'Volunteer with us',
+              },
+              {
+                href: footerNavigation.repo,
+                Icon: Github,
+                text: 'Contribute code with us',
+              },
+            ].map(({ href, Icon, text }) => (
+              <a
+                key={text}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-[13px] text-white/70 hover:bg-white/10 hover:text-white transition"
+              >
+                <Icon className="h-4 w-4" /> {text}
+              </a>
+            ))}
             <a
               href="https://bettergov.ph"
               target="_blank"

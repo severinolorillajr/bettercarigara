@@ -90,5 +90,11 @@ export const footerNavigation = {
     },
   ],
   repo: 'https://github.com/severinolorillajr/bettercarigara',
-  facebook: 'https://www.facebook.com/bettercarigara.org/',
+  volunteer: 'https://bettergov.ph/join-us',
+  // Our own Facebook page; the rest are BetterGov.ph's community channels.
+  socialLinks: [
+    { label: 'Facebook', href: 'https://www.facebook.com/bettercarigara.org' },
+    { label: 'Discord', href: 'https://discord.gg/bettergovph' },
+    { label: 'GitHub', href: 'https://github.com/bettergovph' },
+  ],
 };
