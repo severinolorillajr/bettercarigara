@@ -4,29 +4,19 @@ import SEO from '../components/SEO';
 import { fmtInt } from '../vendor/bettergov-audits/utils/format';
 import '../vendor/bettergov-audits/audits.css';
 
-// Election winners and vote counts from Dynasties by BetterGov.ph
-// (dynasties.bettergov.ph, CC0), built on the Open Halalan dataset. Styled
-// with the audits.bettergov.ph classes vendored for /audits.
-const SITE = 'https://dynasties.bettergov.ph';
-const API = `${SITE}/api/v1/contests?province=leyte&town=carigara&candidates=1&limit=100`;
-const PLACE = `${SITE}/province/leyte/carigara`;
+import {
+  DYNASTIES as SITE,
+  byVotes,
+  loadContests,
+  titleCase as title,
+  winners,
+  type Candidate,
+  type Contest,
+} from '../lib/live';
 
-type Candidate = {
-  person_id: string;
-  display_name: string;
-  party: string;
-  votes: number | null;
-  won: number;
-};
-type Contest = {
-  id: string;
-  year: number;
-  position: string;
-  district: string;
-  seats: number;
-  candidates: Candidate[];
-  margin: number | null;
-};
+// Election results via lib/live, styled with the audits.bettergov.ph classes
+// vendored for /audits.
+const PLACE = `${SITE}/province/leyte/carigara`;
 
 const ORDER = [
   'MAYOR',
@@ -45,14 +35,6 @@ const LABEL: Record<string, string> = {
 const LOCAL = ORDER.slice(0, 3);
 
 const personLink = (id: string) => `${SITE}/person/leyte/${id}`;
-const title = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/(^|[\s.'-])\p{L}/gu, c => c.toUpperCase())
-    .replace(/\b(Ii|Iii|Iv)\b/g, r => r.toUpperCase());
-const winners = (c?: Contest) =>
-  (c?.candidates ?? []).filter(x => x.won).sort(byVotes);
-const byVotes = (a: Candidate, b: Candidate) => (b.votes ?? 0) - (a.votes ?? 0);
 
 function Name({ c }: { c: Candidate }) {
   return (
@@ -68,12 +50,8 @@ export default function Officials() {
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch(API)
-      .then(r => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      })
-      .then(r => setContests(r.data.contests))
+    loadContests()
+      .then(setContests)
       .catch(e => setError(String(e)));
   }, []);
 

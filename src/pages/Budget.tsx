@@ -8,6 +8,16 @@ import {
   type Column,
 } from '../components/budget/Charts';
 import { compact } from '../lib/utils';
+import {
+  BUDGET_CATEGORIES as CATEGORIES,
+  GAA_YEARS,
+  THROUGH_ROAD,
+  categorize,
+  funded,
+  loadGaa,
+  type BudgetCategory as Category,
+  type GaaRow,
+} from '../lib/live';
 
 // Enacted = categorical slot 1; the 2027 versions take a lighter step of the
 // same blue (step 250), so they read as related but not the same thing.
@@ -29,68 +39,6 @@ const PROGRAMS = {
   hfep: 'Health facilities',
   nia: 'Irrigation',
 } as const;
-
-// ponytail: the API finds lines by title text, not by town. A title that only
-// uses "Carigara" inside a road's name (Palo-Carigara-Ormoc Rd, or
-// "Palo - Carigara - Ormoc" in the GAA) is a road running through, mostly
-// outside, the town. Switch to the API's place filter once it exists
-// (transparency-portal docs/api.md#gaps).
-const THROUGH_ROAD = /-\s*Carigara\s*(-|Rd|Road|National Road)/;
-
-const GAA = 'https://budget.bettergov.ph/api/v1/gaa';
-const GAA_YEARS = ['2020', '2021', '2022', '2023', '2024', '2025', '2026'];
-
-type GaaRow = {
-  fam_key: string;
-  name: string;
-  department: string;
-  years: Record<string, { amount: number }>;
-};
-
-// The GAA has no place filter, and /gaa/search stops at 100 results, so every
-// department's programs are searched by name (as transparency-portal does).
-async function loadGaa(): Promise<GaaRow[]> {
-  const departments = await get(`${GAA}/departments`);
-  const lists = await Promise.all(
-    (departments.data as { id: string }[]).map(d =>
-      // ponytail: one page of 500 per department; DPWH matches ~200.
-      get(`${GAA}/departments/${d.id}/programs?q=${PLACE}&limit=500`)
-    )
-  );
-  return lists.flatMap(l => l.data as GaaRow[]);
-}
-
-// A year counts only where its amount is above zero: the API carries a
-// project's lines into later years at ₱0.
-const funded = (r: GaaRow) => GAA_YEARS.filter(y => r.years[y]?.amount > 0);
-
-// Categorical slots 1-6 of the dataviz reference palette, in its fixed order
-// (validated for adjacent CVD separation). Color follows the category.
-const CATEGORIES = [
-  { key: 'roads', name: 'Roads & bridges', color: '#2a78d6' },
-  { key: 'flood', name: 'Flood control & drainage', color: '#eb6834' },
-  { key: 'buildings', name: 'Buildings & facilities', color: '#1baf7a' },
-  { key: 'water', name: 'Water & power', color: '#eda100' },
-  { key: 'health', name: 'Health', color: '#e87ba4' },
-  { key: 'other', name: 'Studies & other', color: '#008300' },
-] as const;
-type Category = (typeof CATEGORIES)[number];
-
-// ponytail: sorted by title keywords, first match wins. Good enough for ~30
-// lines; a line that lands wrong gets a keyword here.
-const RULES: [Category['key'], RegExp][] = [
-  ['other', /feasibility|stud(y|ies)/i],
-  ['health', /hospital|health/i],
-  ['flood', /flood|embankment|drainage|seawall|revetment/i],
-  ['water', /water|solar|electri|light/i],
-  ['buildings', /building|covered court|school|arch|facility|hall|gym/i],
-  ['roads', /road|bridge|\bbr\.|street|concret|fmr|chainage/i],
-];
-
-const categorize = (title: string): Category => {
-  const key = RULES.find(([, re]) => re.test(title))?.[0] ?? 'other';
-  return CATEGORIES.find(c => c.key === key)!;
-};
 
 function TypeBadge({ title }: { title: string }) {
   const c = categorize(title);

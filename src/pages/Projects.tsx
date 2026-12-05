@@ -25,46 +25,18 @@ import {
 } from '../vendor/bettergov-audits/utils/format';
 import '../vendor/bettergov-audits/audits.css';
 
+import {
+  DPWH_PROJECT as PROJECT,
+  IN_TOWN,
+  PROJECT_CATEGORIES as CATEGORIES,
+  categoryOf,
+  loadProjects,
+  type Project,
+} from '../lib/live';
+
 // DPWH infrastructure projects in Carigara, live from BetterGov's cache of the
 // DPWH Transparency Portal (github.com/bettergovph/api.dpwh). Styled with the
 // audits.bettergov.ph classes already vendored for the audits page.
-const API = 'https://api.dpwh.bettergov.ph/projects?search=carigara&limit=500';
-const PROJECT = 'https://transparency.bettergov.ph/dpwh/projects/';
-
-// ponytail: the API has no town filter, so a project counts as in Carigara
-// when its description names Carigara as a place (", CARIGARA, LEYTE" or
-// "BRGY. X, CARIGARA"), not inside a road name like Palo-Carigara-Ormoc Road.
-// The matches' coordinates all fall in the town; switch to a boundary check
-// if the API ever offers one.
-const IN_TOWN = /(^|,)\s*CARIGARA\s*(,|$)/i;
-
-type Project = {
-  contractId: string;
-  description: string;
-  category: string;
-  status: string;
-  budget: number;
-  // null until the contract is awarded
-  contractor: string | null;
-  infraYear: string;
-  startDate: string | null;
-  completionDate: string | null;
-  sourceOfFunds: string;
-  latitude: number | null;
-  longitude: number | null;
-};
-
-// Categorical slots 1-6 of the dataviz palette, as on the budget page.
-const CATEGORIES = [
-  { name: 'Roads', color: '#2a78d6', match: /road/i },
-  { name: 'Flood control', color: '#eb6834', match: /flood/i },
-  { name: 'Buildings', color: '#1baf7a', match: /building/i },
-  { name: 'Water', color: '#eda100', match: /water/i },
-  { name: 'Bridges', color: '#e87ba4', match: /bridge/i },
-  { name: 'Other', color: '#008300', match: /./ },
-];
-const categoryOf = (p: Project) =>
-  CATEGORIES.find(c => c.match.test(p.category))!;
 
 const statusClass = (s: string) =>
   s === 'Completed'
@@ -152,9 +124,8 @@ export default function Projects() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    fetch(API)
-      .then(r => (r.ok ? r.json() : Promise.reject(`${r.status}`)))
-      .then(r => setAll(r.data.data))
+    loadProjects()
+      .then(setAll)
       .catch(e => setError(String(e)));
   }, []);
 

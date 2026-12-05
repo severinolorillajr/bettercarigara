@@ -25,60 +25,24 @@ import {
 } from '../vendor/bettergov-audits/utils/format';
 import '../vendor/bettergov-audits/audits.css';
 
-// PhilGEPS contract awards, live from the search index behind
-// transparency.bettergov.ph (github.com/bettergovph/transparency-dashboard,
-// MIT). Styled with the audits.bettergov.ph classes vendored for /audits.
-const HOST = 'https://search2.bettergov.ph/indexes';
-// ponytail: the search-only key transparency.bettergov.ph ships in its own
-// browser bundle (VITE_MEILISEARCH_API_KEY). It is public by design but not
-// documented; if BetterGov rotates it, copy the new one from their site.
-const KEY = '307c9f43a066a443cc37d62b45fa47fde2b39f765139dd964ea151daed65f55c';
-const SITE = 'https://transparency.bettergov.ph';
-// The municipality buys under two names; the second is its Bids and Awards
-// Committee, listed separately from 2025.
-const LGU = [
-  'MUNICIPALITY OF CARIGARA, LEYTE',
-  'MUNICIPALITY OF CARIGARA - BIDS AND AWARDS COMMITTEE',
-];
+import {
+  LGU,
+  PROCUREMENT_SITE as SITE,
+  awardPhp as php,
+  loadAwards,
+  search,
+  type Award,
+  type Org,
+} from '../lib/live';
 
-type Award = {
-  id: string;
-  notice_title: string;
-  awardee_name: string;
-  organization_name: string;
-  business_category: string;
-  contract_amount: string;
-  award_date: string;
-};
-type Org = {
-  organization_name: string;
-  count: number;
-  total: number;
-  start_date: string;
-  end_date: string;
-};
-
-async function search<T>(index: string, body: object): Promise<T[]> {
-  const res = await fetch(`${HOST}/${index}/search`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`${res.status} ${index}`);
-  return (await res.json()).hits;
-}
-
-const list = (names: string[]) => names.map(n => JSON.stringify(n)).join(', ');
+// PhilGEPS contract awards via lib/live. Styled with the audits.bettergov.ph
+// classes vendored for /audits.
 
 // Categorical slots 1-6 of the dataviz palette; the five biggest categories
 // get their own colour, the rest share the last.
 const COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4'];
 const OTHER = { name: 'Everything else', color: '#008300' };
 
-const php = (a: Award) => Number(a.contract_amount) || 0;
 const awardeeLink = (name: string) =>
   `${SITE}/awardees/${encodeURIComponent(name)}`;
 const orgLink = (name: string) =>
@@ -93,24 +57,8 @@ export default function Procurement() {
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    // ponytail: one page of 1,000; the municipality has ~770 awards.
-    search<Award>('philgeps', {
-      q: '',
-      filter: `organization_name IN [${list(LGU)}]`,
-      sort: ['award_date:desc'],
-      limit: 1000,
-    })
-      .catch(() =>
-        // The index may not allow sorting; order it here instead.
-        search<Award>('philgeps', {
-          q: '',
-          filter: `organization_name IN [${list(LGU)}]`,
-          limit: 1000,
-        })
-      )
-      .then(rows =>
-        setAwards(rows.sort((a, b) => b.award_date.localeCompare(a.award_date)))
-      )
+    loadAwards()
+      .then(setAwards)
       .catch(e => setError(String(e)));
     search<Org>('philgeps_organizations', { q: 'carigara', limit: 50 })
       .then(rows =>
