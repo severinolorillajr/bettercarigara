@@ -3,9 +3,16 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Landmark } from 'lucide-react';
 
-// ponytail: placeholder photos from picsum.photos — swap for real Carigara
-// shots (drop them in public/images/ and use '/images/foo.jpg').
+// The first slide is the full Better Carigara logo, shown whole on white.
+// ponytail: it is the 1200px share image; swap in an SVG when one exists.
+// The rest are placeholder photos from picsum.photos — swap for real
+// Carigara shots (drop them in public/images/ and use '/images/foo.jpg').
 const SLIDES = [
+  {
+    src: '/og-image.jpg',
+    alt: 'Better Carigara — Carigara, Leyte. A BetterGov.ph initiative.',
+    logo: true,
+  },
   { src: 'https://picsum.photos/seed/carigara-bay/1920/1080', alt: 'Bay view' },
   { src: 'https://picsum.photos/seed/carigara-town/1920/1080', alt: 'Town' },
   { src: 'https://picsum.photos/seed/carigara-hills/1920/1080', alt: 'Hills' },
@@ -14,6 +21,7 @@ const SLIDES = [
 export default function Hero() {
   const { t } = useTranslation();
   const [active, setActive] = useState(0);
+  const onLogo = SLIDES[active].logo;
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -22,7 +30,11 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-primary-900 text-white">
+    <section
+      className={`relative isolate overflow-hidden text-white transition-colors duration-[1500ms] ${
+        onLogo ? 'bg-white' : 'bg-primary-900'
+      }`}
+    >
       {SLIDES.map((slide, i) => (
         <img
           key={slide.src}
@@ -30,15 +42,29 @@ export default function Hero() {
           alt={slide.alt}
           aria-hidden={i !== active}
           loading={i === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 -z-10 h-full w-full object-cover transition-all duration-[1500ms] ease-out ${
-            i === active ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
-          }`}
+          className={`absolute inset-0 -z-10 h-full w-full transition-all duration-[1500ms] ease-out ${
+            slide.logo
+              ? 'object-contain p-6 md:p-10 mix-blend-multiply'
+              : 'object-cover'
+          } ${i === active ? 'opacity-100 scale-105' : 'opacity-0 scale-100'}`}
         />
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-900/90 via-primary-800/70 to-primary-700/30" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-primary-900/60 to-transparent" />
+      <div
+        className={`absolute inset-0 -z-10 transition-opacity duration-[1500ms] ${
+          onLogo ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-900/90 via-primary-800/70 to-primary-700/30" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary-900/60 to-transparent" />
+      </div>
 
-      <div className="container mx-auto px-4 py-24 md:py-36 lg:py-44">
+      <div
+        // The logo slide already says who we are, so the text steps aside.
+        aria-hidden={onLogo}
+        className={`container mx-auto px-4 py-24 md:py-36 lg:py-44 transition-opacity duration-700 ${
+          onLogo ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
         <div className="max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium uppercase tracking-wider backdrop-blur-sm ring-1 ring-white/25">
             <Landmark className="h-4 w-4" />
@@ -53,6 +79,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/services"
+              tabIndex={onLogo ? -1 : undefined}
               className="inline-flex items-center gap-2 rounded-lg bg-accent-500 px-6 py-3 font-semibold text-white shadow-lg shadow-accent-900/30 transition hover:-translate-y-0.5 hover:bg-accent-400"
             >
               {t('services.title')}
@@ -60,6 +87,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/government"
+              tabIndex={onLogo ? -1 : undefined}
               className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-6 py-3 font-semibold text-white ring-1 ring-white/40 backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20"
             >
               Government
@@ -78,8 +106,10 @@ export default function Hero() {
             aria-current={i === active}
             className={`h-2 rounded-full transition-all ${
               i === active
-                ? 'w-8 bg-white'
-                : 'w-2 bg-white/50 hover:bg-white/80'
+                ? `w-8 ${onLogo ? 'bg-primary-700' : 'bg-white'}`
+                : onLogo
+                  ? 'w-2 bg-primary-700/30 hover:bg-primary-700/60'
+                  : 'w-2 bg-white/50 hover:bg-white/80'
             }`}
           />
         ))}
