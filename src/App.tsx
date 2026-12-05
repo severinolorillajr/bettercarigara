@@ -13,6 +13,7 @@ import Budget from './pages/Budget';
 import Audits from './pages/Audits';
 import Projects from './pages/Projects';
 import Procurement from './pages/Procurement';
+import Officials from './pages/Officials';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -39,6 +40,7 @@ function App() {
               <Route path="/audits" element={<Audits />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/procurement" element={<Procurement />} />
+              <Route path="/officials" element={<Officials />} />
               <Route
                 path="/government/:category/:documentSlug"
                 element={<Document categoryType="government" />}
