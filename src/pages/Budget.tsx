@@ -178,7 +178,7 @@ const peso = new Intl.NumberFormat('en-PH', {
 });
 const amount = (php: number | null) => (php == null ? '—' : peso.format(php));
 
-function SectionHeading({
+export function SectionHeading({
   eyebrow,
   title,
 }: {
