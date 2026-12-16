@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import type { ImageOverlay, Map as LeafletMap } from 'leaflet';
 import { Link } from 'react-router';
 import SEO from '../components/SEO';
-import data from '../data/hazard-map.json';
+import {
+  BOUNDARY,
+  BOUNDS,
+  COLORS,
+  LEVELS,
+  PLACES,
+  type HazardKey,
+  type Place,
+  type PlaceType,
+} from '../lib/hazards';
 import '../vendor/bettergov-audits/audits.css';
 
 // public/hazards/*.webp are drawn from the Project NOAH vector tiles that
@@ -11,22 +20,6 @@ import '../vendor/bettergov-audits/audits.css';
 // OpenStreetMap, each with the NOAH level (0 = none mapped) at its location.
 // Made 2026-12-16. NOAH's 5- and 25-year flood maps have nothing inside
 // Carigara, so they are left out: a blank map would read as "no flooding".
-type HazardKey = 'flood' | 'landslide' | 'surge';
-type PlaceType = 'emergency' | 'health' | 'school' | 'hall';
-type Place = Record<HazardKey, number> & {
-  name: string;
-  type: PlaceType;
-  lat: number;
-  lon: number;
-};
-const PLACES = data.facilities as Place[];
-const BOUNDS = data.bounds as [[number, number], [number, number]];
-const BOUNDARY = data.boundary as [number, number][][];
-
-const LEVELS = ['None mapped', 'Low', 'Medium', 'High'];
-// Must match the colors drawn into the images.
-const COLORS = ['', '#f7d154', '#f0801f', '#a81313'];
-
 // Scenarios and level meanings follow the metadata files NOAH ships with the
 // maps. BetterGov's README gives higher storm surge bands; NOAH's own file and
 // its papers agree on "more than 4 m" for Advisory 4.

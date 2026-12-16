@@ -1,7 +1,7 @@
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { Link } from 'react-router';
 import SEO from '../components/SEO';
-import zonalValues from '../data/zonal-values.json';
+import { BARANGAYS } from '../lib/zonal';
 import '../vendor/bettergov-audits/audits.css';
 
 // src/data/zonal-values.json holds Carigara's part of BIR Department Order
@@ -9,16 +9,6 @@ import '../vendor/bettergov-audits/audits.css';
 // leaves a street or vicinity blank when it repeats the row above; those are
 // filled in, and all 561 values were checked against BIR's own workbook on
 // 2026-12-16. Replace the file when BIR issues a new order for RDO 88.
-type Barangay = {
-  name: string;
-  lots: {
-    place: string;
-    commercial: number | null;
-    residential: number | null;
-  }[];
-  farm: Record<string, number>;
-};
-const BARANGAYS = zonalValues as Barangay[];
 const NAMES = BARANGAYS.map(b => b.name);
 
 // From the order's classification legend, reworded only where it abbreviates.

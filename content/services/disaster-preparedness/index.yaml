@@ -19,10 +19,10 @@ pages:
     slug: 'get-a-drrm-certification-or-report'
     description: 'Free certifications and reports from the MDRRMO for insurance claims and other legal purposes.'
 
-  - name: 'Learn about emergency response procedures and evacuation routes'
+  - name: 'Know what to do when told to evacuate'
     slug: 'learn-about-emergency-response-procedures-and-evacuation-routes'
-    description: 'Details about emergency response procedures and evacuation routes in your area.'
+    description: 'Plan ahead, what to bring, how to leave safely, and what to check before going home.'
 
-  - name: 'Access disaster preparedness information and early warning systems'
+  - name: 'Understand typhoon, rain and storm surge warnings'
     slug: 'access-disaster-preparedness-information-and-early-warning-systems'
-    description: 'How to access disaster preparedness information and early warning systems.'
+    description: 'What the wind signals, rainfall colors and storm surge warnings mean, where to check them, and how to get phone alerts.'

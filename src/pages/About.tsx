@@ -39,7 +39,7 @@ const STATS = [
   {
     label: 'Population',
     value: '56,060',
-    source: 'PSA 2024 Census, via Wikipedia (second source pending)',
+    source: 'PSA 2024 Census, via Wikipedia and BetterGov.ph',
   },
   {
     label: 'Land area',

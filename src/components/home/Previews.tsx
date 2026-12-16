@@ -14,6 +14,8 @@ import {
   ArrowRight,
   ClipboardCheck,
   HardHat,
+  MapPinned,
+  Ruler,
   ShoppingCart,
   Vote,
   Wallet,
@@ -21,6 +23,14 @@ import {
 } from 'lucide-react';
 import { ColumnChart } from '../budget/Charts';
 import { cn, compact } from '../../lib/utils';
+import {
+  COLORS,
+  LEVELS,
+  PLACES,
+  type HazardKey,
+  type PlaceType,
+} from '../../lib/hazards';
+import { BARANGAYS } from '../../lib/zonal';
 import {
   BUDGET_CATEGORIES,
   GAA_YEARS,
@@ -80,7 +90,8 @@ function Peek({
   className,
   children,
 }: {
-  peekRef: React.RefObject<HTMLDivElement | null>;
+  // Only for cards that load live data.
+  peekRef?: React.RefObject<HTMLDivElement | null>;
   error?: string;
   icon: LucideIcon;
   eyebrow: string;
@@ -622,6 +633,157 @@ function ProcurementPeek() {
   );
 }
 
+/* --------------------------------------------------------------- Hazards */
+
+// No listed place is in a mapped landslide zone, so landslide has no chip.
+const HAZARD_CHIPS: { key: HazardKey; name: string; note: string }[] = [
+  {
+    key: 'surge',
+    name: 'Storm surge',
+    note: 'in the high zone if a typhoon pushes the sea more than 4 m high',
+  },
+  {
+    key: 'flood',
+    name: 'Flood',
+    note: 'in the high or medium zone in a 100-year rain',
+  },
+];
+const PLACE_ROWS: { key: PlaceType; name: string }[] = [
+  { key: 'health', name: 'Health' },
+  { key: 'school', name: 'Schools' },
+  { key: 'hall', name: 'Halls' },
+  { key: 'emergency', name: 'Emergency' },
+];
+
+function HazardPeek() {
+  const [hazard, setHazard] = useState<HazardKey>('surge');
+  const chip = HAZARD_CHIPS.find(h => h.key === hazard)!;
+  const from = hazard === 'surge' ? 3 : 2;
+  const hit = PLACES.filter(p => p[hazard] >= from).length;
+
+  return (
+    <Peek
+      icon={MapPinned}
+      eyebrow="Hazard map"
+      title="What floods and storm surge could reach"
+      to="/services/disaster-preparedness/hazard-map"
+      cta="Open the hazard map"
+    >
+      <div className="mb-4 flex flex-wrap gap-2">
+        {HAZARD_CHIPS.map(h => (
+          <Chip
+            key={h.key}
+            active={h.key === hazard}
+            onClick={() => setHazard(h.key)}
+          >
+            {h.name}
+          </Chip>
+        ))}
+      </div>
+      <Headline
+        value={`${hit} of ${PLACES.length} places`}
+        note={`${chip.note}, by Project NOAH's maps`}
+      />
+      <ul className="space-y-2 text-sm">
+        {PLACE_ROWS.map(row => {
+          const places = PLACES.filter(p => p.type === row.key);
+          const counts = [3, 2, 1, 0].map(level => ({
+            level,
+            n: places.filter(p => p[hazard] === level).length,
+          }));
+          return (
+            <li key={row.key} className="flex items-center gap-3">
+              <span className="w-20 shrink-0 text-gray-700">{row.name}</span>
+              <div
+                className="flex h-4 flex-1 gap-0.5 overflow-hidden rounded"
+                role="img"
+                aria-label={counts
+                  .filter(c => c.n)
+                  .map(c => `${c.n} ${LEVELS[c.level].toLowerCase()}`)
+                  .join(', ')}
+              >
+                {counts.map(
+                  c =>
+                    c.n > 0 && (
+                      <div
+                        key={c.level}
+                        title={`${LEVELS[c.level]}: ${c.n}`}
+                        style={{ flexGrow: c.n, background: COLORS[c.level] }}
+                      />
+                    )
+                )}
+              </div>
+              <span className="w-8 text-right text-xs text-gray-500">
+                {places.length}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
+        {[3, 2, 1, 0].map(level => (
+          <span key={level} className="inline-flex items-center gap-1.5">
+            <span
+              className="h-2.5 w-2.5 rounded-sm"
+              style={{ background: COLORS[level] }}
+              aria-hidden
+            />
+            {LEVELS[level]}
+          </span>
+        ))}
+      </div>
+    </Peek>
+  );
+}
+
+/* ----------------------------------------------------------- Land values */
+
+function LandPeek() {
+  const [name, setName] = useState('Ponong');
+  const lots = BARANGAYS.find(b => b.name === name)!.lots;
+  const range = (kind: 'residential' | 'commercial') => {
+    const v = lots.map(l => l[kind]).filter(n => n != null);
+    if (!v.length) return 'None listed';
+    const [lo, hi] = [Math.min(...v), Math.max(...v)];
+    return lo === hi
+      ? `₱${int.format(lo)}`
+      : `₱${int.format(lo)}–${int.format(hi)}`;
+  };
+
+  return (
+    <Peek
+      icon={Ruler}
+      eyebrow="Land values"
+      title="What the BIR says land is worth"
+      to={`/services/taxes-property/zonal-values?barangay=${encodeURIComponent(name)}`}
+      cta={`See every value in ${name}`}
+    >
+      <label
+        htmlFor="peek-barangay"
+        className="mb-1 block text-sm font-medium text-gray-700"
+      >
+        Barangay
+      </label>
+      <select
+        id="peek-barangay"
+        value={name}
+        onChange={e => setName(e.target.value)}
+        className="mb-5 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900"
+      >
+        {BARANGAYS.map(b => (
+          <option key={b.name}>{b.name}</option>
+        ))}
+      </select>
+      <Headline value={range('residential')} note="per sqm, residential" />
+      <Headline value={range('commercial')} note="per sqm, commercial" />
+      <p className="text-sm text-gray-600">
+        Used for national taxes when land is sold or transferred, not for your
+        yearly real property tax.
+      </p>
+    </Peek>
+  );
+}
+
 export default function Previews() {
   return (
     <section className="bg-gray-50 py-16">
@@ -642,6 +804,14 @@ export default function Previews() {
           <AuditsPeek />
           <ProjectsPeek />
           <ProcurementPeek />
+        </div>
+
+        <h2 className="mt-14 mb-8 text-3xl font-bold text-gray-900 md:text-4xl">
+          Your home and your land
+        </h2>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <HazardPeek />
+          <LandPeek />
         </div>
       </div>
     </section>
