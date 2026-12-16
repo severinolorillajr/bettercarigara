@@ -1,0 +1,1494 @@
+[
+  {
+    "name": "Bagong Lipunan",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A5": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Balilit",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Barayong",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Barugohay Central",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A8": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Barugohay Norte",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A9": 85,
+      "A39": 2300,
+      "A40": 4500,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Barugohay Sur",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Baybay",
+    "lots": [
+      {
+        "place": "A.T. Aguja St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "San Roque St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Del Carmen St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Del Rosario St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Esperanza St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "San Quintin St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Parena St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Sea Wall",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Reclamation Boulevard",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Joson De Mata St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Rebolledo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "E. Makabenta St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose Riel St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Binibihan",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A5": 85,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Bislig",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Caghalo",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Camansi",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Canal",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Candigahub",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Canfabi",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Canlampay",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Cogon",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Cutay",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "East Visoria",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Guindapunan East",
+    "lots": [
+      {
+        "place": "Blumentritt St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Quezon St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Escuda St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "M.H. Del Pilar St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Pescadores St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Guindapunan West",
+    "lots": [
+      {
+        "place": "A. Bonifacio St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Mc Arthur St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Blumentritt St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Pescadores St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Hiluctogan",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Jugaban",
+    "lots": [
+      {
+        "place": "Gov. Enage St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "A. Mabini St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Rebolledo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose T. Aguilar St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose Riel St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Libo",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Lower Hiraan",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Lower Sogod",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Macalpi",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Manloy",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Nauguisan",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A39": 2300,
+      "A40": 4500,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Paglaum",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Pangna",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Parag-um",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Parina",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Piloro",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Ponong",
+    "lots": [
+      {
+        "place": "San Miguel St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose Riel St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "P.E. Carillo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Caridad St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Exaltacion St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose Rizal St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "P. Burgos St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "San Pedro St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "A.T. Aguja St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Triumfo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Rebolledo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "E. Makabenta St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Reclamation Boulevard",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real Extension St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Rizal",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Sagkahan",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A50": 70
+    }
+  },
+  {
+    "name": "San Isidro",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "San Juan",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A3": 80,
+      "A4": 90,
+      "A5": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "San Mateo",
+    "lots": [
+      {
+        "place": "A. Mabini St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Real St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {
+      "A39": 5000,
+      "A40": 10000
+    }
+  },
+  {
+    "name": "Santa Fe",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Sawang",
+    "lots": [
+      {
+        "place": "A.T. Aguja St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "San Roque St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Del Carmen St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Del Rosario St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Esperanza St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "San Quintin St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose T. Aguilar St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Rebolledo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Triunfo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "P. E. Carillo St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "Jose Riel St.",
+        "commercial": 10000,
+        "residential": 5000
+      },
+      {
+        "place": "All other streets",
+        "commercial": 9000,
+        "residential": 4500
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 4000
+      }
+    ],
+    "farm": {}
+  },
+  {
+    "name": "Tagak",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Tangnan",
+    "lots": [
+      {
+        "place": "Along national road",
+        "commercial": 4500,
+        "residential": 3000
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A7": 80,
+      "A39": 2300,
+      "A40": 4500,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Tigbao",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A5": 85,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Tinaguban",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Upper Hiraan",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Upper Sogod",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A6": 85,
+      "A50": 70
+    }
+  },
+  {
+    "name": "Uyawan",
+    "lots": [
+      {
+        "place": "Along provincial road",
+        "commercial": 3500,
+        "residential": 2500
+      },
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A3": 80,
+      "A4": 90,
+      "A50": 70
+    }
+  },
+  {
+    "name": "West Visoria",
+    "lots": [
+      {
+        "place": "Along barangay road",
+        "commercial": 2500,
+        "residential": 2000
+      },
+      {
+        "place": "Interior lots",
+        "commercial": null,
+        "residential": 1600
+      }
+    ],
+    "farm": {
+      "A1": 90,
+      "A2": 85,
+      "A4": 90,
+      "A39": 1300,
+      "A40": 2500,
+      "A50": 70
+    }
+  }
+]

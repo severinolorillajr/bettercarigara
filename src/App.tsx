@@ -14,6 +14,7 @@ import Audits from './pages/Audits';
 import Projects from './pages/Projects';
 import Procurement from './pages/Procurement';
 import Officials from './pages/Officials';
+import ZonalValues from './pages/ZonalValues';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -29,6 +30,10 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/services/:category" element={<Services />} />
               <Route path="/services" element={<Services />} />
+              <Route
+                path="/services/taxes-property/zonal-values"
+                element={<ZonalValues />}
+              />
               <Route
                 path="/services/:category/:documentSlug"
                 element={<Document categoryType="service" />}

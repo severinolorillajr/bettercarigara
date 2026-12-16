@@ -81,7 +81,9 @@ Certified true copies, **two of each**:
 
 The **transfer tax** is **3/8 of 1%** of the price or the market value,
 whichever is higher. On ₱1,000,000, that is **₱3,750.00**. See also
-[Get a tax clearance](/services/taxes-property/get-a-tax-clearance).
+[Get a tax clearance](/services/taxes-property/get-a-tax-clearance). For the BIR's
+own taxes on a sale or transfer, see the
+[BIR zonal values by barangay](/services/taxes-property/zonal-values).
 
 ### Steps
 

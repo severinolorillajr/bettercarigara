@@ -17,3 +17,8 @@ pages:
   - name: 'Get or update a tax declaration'
     slug: 'get-or-update-a-tax-declaration'
     description: 'Certified copies, transfers and revisions, and appraisal of new buildings and machinery at the Municipal Assessor.'
+
+  # Not a markdown page: src/pages/ZonalValues.tsx, routed in src/App.tsx
+  - name: 'Look up BIR zonal values'
+    slug: 'zonal-values'
+    description: 'The BIR price per square meter in each of the 49 barangays, used to tax a sale or transfer of land.'
