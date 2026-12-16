@@ -2,6 +2,11 @@
 # This file contains all the pages/services available under the Disaster Preparedness category
 
 pages:
+  # Not a markdown page: src/pages/HazardMap.tsx, routed in src/App.tsx
+  - name: 'See the flood, landslide and storm surge map'
+    slug: 'hazard-map'
+    description: 'Where each hazard could reach in Carigara, and the level at every school, health center and barangay hall.'
+
   - name: 'Call for emergency medical help or patient transport'
     slug: 'call-for-emergency-medical-help-or-patient-transport'
     description: 'MDRRMO emergency numbers, ambulance response times, and free patient transport to hospitals in Palo, Tacloban and Ormoc.'
