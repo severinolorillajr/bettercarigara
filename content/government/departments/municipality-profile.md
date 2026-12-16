@@ -107,6 +107,8 @@ In 2025 the municipality took in **₱290.1 million** and spent **₱258.5
 million**, according to the Commission on Audit (COA). It held assets worth
 ₱885.6 million.
 
+- [Income and spending](/government/departments/income-and-spending): where the
+  money comes from and what it pays for
 - [COA audits](/audits): yearly finances and what the auditors found
 - [Budget](/budget): what the national budget sets aside for Carigara
 - [Procurement](/procurement): what the municipality buys, and from whom

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ExternalLink, Wallet } from 'lucide-react';
+import { Link } from 'react-router';
 import SEO from '../components/SEO';
 import {
   ColumnChart,
@@ -329,6 +330,14 @@ export default function Budget() {
             National budget projects that name Carigara: the 2027 proposal (NEP)
             compared with the House's version (House Bill 10858), and what the
             enacted budgets of 2020 to 2026 gave.
+          </p>
+          <p className="mt-4">
+            <Link
+              to="/government/departments/income-and-spending"
+              className="font-semibold underline"
+            >
+              See the municipality's own income and spending
+            </Link>
           </p>
         </div>
       </section>
