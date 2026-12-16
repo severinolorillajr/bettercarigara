@@ -46,7 +46,6 @@ import civilRegistryIndex from '../../content/services/civil-registry/index.yaml
 import jobsEmploymentIndex from '../../content/services/jobs-employment/index.yaml?raw';
 import taxesPropertyIndex from '../../content/services/taxes-property/index.yaml?raw';
 import governmentDepartmentsIndex from '../../content/government/departments/index.yaml?raw';
-import governmentDepartmentsLegislativeIndex from '../../content/government/departments/legislative/index.yaml?raw';
 
 // Create a mapping of category slugs to their YAML content
 const categoryIndexMap: { [key: string]: string } = {
@@ -64,7 +63,6 @@ const categoryIndexMap: { [key: string]: string } = {
   'jobs-employment': jobsEmploymentIndex,
   'taxes-property': taxesPropertyIndex,
   departments: governmentDepartmentsIndex,
-  legislative: governmentDepartmentsLegislativeIndex,
 };
 
 // Parse the YAML content
