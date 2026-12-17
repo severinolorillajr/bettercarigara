@@ -10,9 +10,9 @@ pages:
     slug: 'get-veterinary-services-for-livestock'
     description: 'Free anti-rabies vaccination for dogs at the Municipal Agriculture Office or the yearly barangay drive.'
 
-  - name: 'Attend farming or fishing training'
+  - name: 'Attend a farming or fishing training'
     slug: 'attend-farming-or-fishing-training'
-    description: 'Join training programs for farming and fishing techniques offered by your local government.'
+    description: 'Who offers training for farmers and fishers, and how to reach them.'
 
   - name: 'Rent a farm tractor from the Municipal Agriculture Office'
     slug: 'borrow-farm-tools-or-equipment-from-the-lgu'

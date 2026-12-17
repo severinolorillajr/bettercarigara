@@ -2,17 +2,17 @@
 # This file contains all the pages/services available under the Infrastructure & Public Works category
 
 pages:
-  - name: 'Report damaged roads, bridges, or drainage'
+  - name: 'Report a damaged road, bridge or drain'
     slug: 'report-damaged-roads-bridges-or-drainage'
-    description: 'How to report damaged infrastructure like roads, bridges, and drainage systems to your local government.'
+    description: 'Who to call for national, municipal and barangay roads, and what to tell them.'
 
-  - name: 'Request access to barangay water supply systems'
+  - name: 'Get a water connection'
     slug: 'request-access-to-barangay-water-supply-systems'
-    description: 'Information about requesting access to barangay water supply systems and water connections.'
+    description: 'How to apply to the water district, and what to ask your barangay.'
 
-  - name: 'Use public facilities like gyms, barangay halls, or multipurpose centers'
+  - name: 'Use a gym, barangay hall or multipurpose center'
     slug: 'use-public-facilities-like-gyms-barangay-halls-or-multipurpose-centers'
-    description: 'How to access and use public facilities like gyms, barangay halls, and multipurpose centers.'
+    description: 'Who to ask, what to agree in writing, and when you also need a permit.'
 
   - name: 'Buy or rent a lot at the Municipal Cemetery'
     slug: 'rent-stalls-in-public-markets-or-use-lgu-managed-cemeteries'

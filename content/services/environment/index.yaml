@@ -2,13 +2,13 @@
 # This file contains all the pages/services available under the Environment category
 
 pages:
-  - name: 'Join clean-up drives and tree planting activities'
+  - name: 'Join a clean-up drive or tree planting'
     slug: 'join-clean-up-drives-and-tree-planting-activities'
-    description: 'Information about participating in community clean-up drives and tree planting activities.'
+    description: 'Who to ask about upcoming activities, and how to organize your own.'
 
-  - name: 'Report illegal logging, quarrying, or fishing'
+  - name: 'Report illegal logging, quarrying or fishing'
     slug: 'report-illegal-logging-quarrying-or-fishing'
-    description: 'How to report illegal environmental activities like logging, quarrying, or illegal fishing.'
+    description: 'Hotlines, what to say, and what the law forbids.'
 
   - name: 'Get permission to cut trees'
     slug: 'get-permission-to-cut-trees'
