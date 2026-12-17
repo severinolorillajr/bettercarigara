@@ -2,18 +2,18 @@
 # This file contains all the pages/services available under the Garbage and Waste Disposal category
 
 pages:
-  - name: 'Check garbage collection schedules and request pickup'
+  - name: 'Find out when garbage is collected'
     slug: 'check-garbage-collection-schedules-and-request-pickup'
-    description: 'Information about garbage collection schedules and how to request special garbage pickup services.'
-    
-  - name: 'Learn proper waste segregation and disposal methods'
+    description: 'Who collects what, who to ask, and what to do about a missed pickup.'
+
+  - name: 'Sort your garbage'
     slug: 'learn-proper-waste-segregation-and-disposal-methods'
-    description: 'Guidelines for proper waste segregation and disposal methods in your area.'
-    
-  - name: 'Request special waste collection (hazardous materials, electronics)'
+    description: 'The four types of waste, where recyclables go, and the fines.'
+
+  - name: 'Get rid of batteries, paint and old electronics'
     slug: 'request-special-waste-collection-hazardous-materials-electronics'
-    description: 'How to request special collection services for hazardous materials and electronic waste.'
-    
-  - name: 'Report illegal dumping or waste management violations'
+    description: 'How to store hazardous waste safely, and who to call.'
+
+  - name: 'Report illegal dumping or burning'
     slug: 'report-illegal-dumping-or-waste-management-violations'
-    description: 'How to report illegal dumping activities and waste management violations in your area.'
+    description: 'Who to call, what to say, and what the law forbids.'

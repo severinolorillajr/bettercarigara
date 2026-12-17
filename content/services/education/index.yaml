@@ -2,21 +2,21 @@
 # This file contains all the pages/services available under the Education category
 
 pages:
-  - name: 'Enroll children in LGU daycare or preschool programs'
+  - name: 'Enroll a child in day care or kindergarten'
     slug: 'enroll-children-in-lgu-daycare-or-preschool-programs'
-    description: 'Information about enrolling your children in local government daycare and preschool programs.'
+    description: 'Where to go for each age, and what to have ready.'
 
-  - name: 'Apply for local scholarships'
+  - name: 'Find a scholarship or school aid'
     slug: 'apply-for-local-scholarships'
-    description: 'How to apply for scholarships and educational financial assistance from your local government.'
+    description: 'National scholarships and aid open to students from Carigara.'
 
-  - name: 'Access educational support programs from the LGU'
+  - name: 'Get help to stay in school or go back'
     slug: 'access-educational-support-programs-from-the-lgu'
-    description: 'Various educational support programs and resources provided by your local government unit.'
+    description: 'Crisis aid, school meals, and the Alternative Learning System.'
 
-  - name: 'Learn about supplementary activities for schools in your area'
+  - name: 'Find activities for students outside class'
     slug: 'learn-about-supplementary-activities-for-schools-in-your-area'
-    description: 'Information about supplementary educational activities and programs available for schools in your area.'
+    description: 'Library tours, internships, clean-ups and who to ask.'
 
   - name: 'Use the Municipal Library and Museum'
     slug: 'use-the-municipal-library-and-museum'

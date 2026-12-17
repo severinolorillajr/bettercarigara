@@ -14,9 +14,9 @@ pages:
     slug: 'rent-stalls-in-public-markets'
     description: 'Who to ask about a stall, and the market clearance vendors need for a permit.'
 
-  - name: 'Join trade fairs, business expos, or tourism promotions'
+  - name: 'Sell at a trade fair'
     slug: 'join-trade-fairs-business-expos-or-tourism-promotions'
-    description: 'Participate in local trade fairs, business expos, and tourism promotion activities.'
+    description: 'DTI fairs for Leyte businesses, and how to get ready.'
 
   - name: 'Get a tricycle or pedicab permit'
     slug: 'get-a-tricycle-or-pedicab-permit'

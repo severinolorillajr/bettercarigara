@@ -14,10 +14,10 @@ pages:
     slug: 'get-a-medical-or-medico-legal-certificate'
     description: 'Medical certificates for work, school or food handling, and medico-legal certificates — requirements and the ₱50 fee.'
 
-  - name: 'Go to the local hospital for treatment or confinement'
+  - name: 'Go to the hospital'
     slug: 'go-to-the-local-hospital-for-treatment-or-confinement'
-    description: 'Details about local hospital services, treatment options, and confinement procedures.'
+    description: 'Carigara District Hospital’s phone and location, what to bring, and help with the bill.'
 
-  - name: 'Join health programs (nutrition, dengue control, TB treatment)'
+  - name: 'Get help with TB, dengue or child nutrition'
     slug: 'join-health-programs-nutrition-dengue-control-tb-treatment'
-    description: 'Participate in various health programs including nutrition support, dengue control, and TB treatment initiatives.'
+    description: 'Free TB testing, dengue danger signs, and feeding programs for children.'
