@@ -46,7 +46,7 @@ export const defaultTheme: TypographyTheme = {
     p: 'text-base text-gray-700 mb-4 leading-relaxed ',
     small: 'text-sm text-gray-600 mb-3 ',
     ul: 'list-none mb-6 space-y-4 pl-0',
-    ol: 'list-none mb-6 space-y-4 pl-0',
+    ol: 'list-decimal mb-6 space-y-4 pl-6 [&>li]:pl-1 [&>li]:before:content-none',
     li: 'text-base text-gray-700 leading-relaxed relative pl-6 mb-2 before:content-["•"] before:absolute before:left-0 before:text-gray-700 before:font-bold before:text-lg ',
     'li.ordered':
       'text-base text-gray-700 leading-relaxed relative pl-8 mb-2 before:content-[counter(list-item)] before:absolute before:left-0 before:text-gray-700 before:font-bold before:text-base before:counter-increment-[list-item] ',
