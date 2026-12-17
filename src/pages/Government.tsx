@@ -48,13 +48,13 @@ const Government: React.FC = () => {
     return (
       <>
         <SEO
-          title="Services"
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
-          keywords="government services, public services, local government, civic services"
+          title="Government"
+          description={`Offices, officials, finances and public records of the municipality of ${import.meta.env.VITE_GOVERNMENT_NAME}.`}
+          keywords="local government, municipal offices, officials, public records"
         />
         <GovernmentActivitySection
-          title={`All local government services`}
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
+          title="Your local government"
+          description={`Offices, officials, finances and public records of the municipality of ${import.meta.env.VITE_GOVERNMENT_NAME}.`}
         />
       </>
     );

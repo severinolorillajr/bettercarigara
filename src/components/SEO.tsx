@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router';
 
 interface SEOProps {
   title?: string;
@@ -19,6 +20,7 @@ export default function SEO({
   type = 'website',
   siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Local Government Website',
 }: SEOProps) {
+  const { pathname } = useLocation();
   const defaultTitle = `${siteName} — Community Transparency Portal`;
   const defaultDescription =
     import.meta.env.VITE_SITE_DESCRIPTION ||
@@ -30,9 +32,11 @@ export default function SEO({
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDescription = description || defaultDescription;
   const fullKeywords = keywords || defaultKeywords;
-  const fullUrl = url || import.meta.env.VITE_WEBSITE_URL || '';
+  const siteUrl = (import.meta.env.VITE_WEBSITE_URL || '').replace(/\/$/, '');
+  // Each page is its own canonical URL; drop trailing slashes and filters.
+  const fullUrl = url || `${siteUrl}${pathname.replace(/\/+$/, '') || '/'}`;
   const fullImage =
-    image || import.meta.env.VITE_OG_IMAGE_URL || `${fullUrl}/og-image.jpg`;
+    image || import.meta.env.VITE_OG_IMAGE_URL || `${siteUrl}/og-image.jpg`;
   const twitterHandle = import.meta.env.VITE_TWITTER_HANDLE || '';
 
   return (
