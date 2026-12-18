@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Site search runs in the browser over every page (`src/lib/search.ts`), so it needs no search server. `npm run check:search` tests it against real questions
+
+### Removed
+
+- Meilisearch: `src/lib/meilisearch.ts`, `scripts/index-content.mjs`, `docs/meilisearch.md`, the `index-content` script and the `meilisearch` package
+
 ## [0.3.0] - 2026-07-29
 
 ### Added

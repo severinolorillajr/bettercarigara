@@ -15,8 +15,7 @@
     "convert-yaml": "node scripts/yaml-to-json.js",
     "dev:yaml": "npm run convert-yaml && npm run dev",
     "setup": "node scripts/setup-starter-kit.js",
-    "check:search": "node scripts/check-search.mjs",
-    "index-content": "node scripts/index-content.mjs"
+    "check:search": "node scripts/check-search.mjs"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -38,7 +37,6 @@
     "js-yaml": "^5.2.2",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.575.0",
-    "meilisearch": "^0.60.0",
     "nuqs": "^2.6.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
