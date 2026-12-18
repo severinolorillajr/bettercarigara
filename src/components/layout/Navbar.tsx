@@ -6,7 +6,6 @@ import type { LanguageType } from '../../types/index';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../i18n/languages';
-import { isMeilisearchEnabled } from '../../lib/meilisearch';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +37,13 @@ const Navbar: React.FC = () => {
       {/* Top bar with language switcher and additional links */}
       <div className="border-b border-gray-200">
         <div className="container mx-auto px-4 flex justify-between items-center h-10 gap-4">
+          <a
+            href="tel:911"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold text-white hover:bg-red-700"
+          >
+            <Phone className="h-3 w-3" aria-hidden />
+            Emergency 911
+          </a>
           <div className="min-w-0 flex-1 overflow-hidden text-xs font-semibold whitespace-nowrap motion-reduce:overflow-x-auto">
             {/* Two identical copies scroll by half their width, so the
                 ticker loops without a gap. The second copy is inert. */}
@@ -53,13 +59,6 @@ const Navbar: React.FC = () => {
                   aria-hidden={copy || undefined}
                   inert={copy}
                 >
-                  <a
-                    href="tel:911"
-                    className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-white hover:bg-red-700"
-                  >
-                    <Phone className="h-3 w-3" aria-hidden />
-                    Emergency 911
-                  </a>
                   {[
                     ...directory.offices.filter(o => o.emergency),
                     ...directory.offices.filter(o => !o.emergency),
@@ -84,7 +83,8 @@ const Navbar: React.FC = () => {
               ))}
             </div>
           </div>
-          <div className="flex items-center space-x-4">
+          {/* On phones these move to the menu, to leave room for the numbers. */}
+          <div className="hidden lg:flex items-center space-x-4">
             <a
               href="https://bettergov.ph/join-us"
               className="text-xs text-primary-600 hover:text-primary-700 font-semibold transition-colors"
@@ -115,7 +115,7 @@ const Navbar: React.FC = () => {
             >
               Hotlines
             </a>
-            <div className="hidden md:block">
+            <div>
               <select
                 value={i18n.language}
                 onChange={e => changeLanguage(e.target.value as LanguageType)}
@@ -150,7 +150,7 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop navigation */}
-          <div className="hidden lg:flex items-center space-x-8 pr-24">
+          <div className="hidden lg:flex items-center space-x-5 pr-5 xl:space-x-8 xl:pr-24">
             {mainNavigation.map(item => (
               <div key={item.label} className="relative group">
                 <a
@@ -192,15 +192,13 @@ const Navbar: React.FC = () => {
             >
               About
             </Link>
-            {isMeilisearchEnabled && (
-              <Link
-                to="/search"
-                className="flex items-center text-gray-700 hover:text-primary-600 font-medium transition-colors"
-              >
-                <Search className="h-4 w-4 mr-1" />
-                Search
-              </Link>
-            )}
+            <Link
+              to="/search"
+              className="flex items-center text-gray-700 hover:text-primary-600 font-medium transition-colors"
+            >
+              <Search className="h-4 w-4 mr-1" aria-hidden />
+              Search
+            </Link>
             {/* <Link
               to="/sitemap"
               className="flex items-center text-gray-700 hover:text-primary-600 font-medium transition-colors"
@@ -211,6 +209,14 @@ const Navbar: React.FC = () => {
 
           {/* Mobile menu button */}
           <div className="lg:hidden flex items-center">
+            <Link
+              to="/search"
+              onClick={closeMenu}
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
+            >
+              <span className="sr-only">Search</span>
+              <Search className="block h-6 w-6" aria-hidden />
+            </Link>
             <button
               onClick={toggleMenu}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
@@ -231,19 +237,28 @@ const Navbar: React.FC = () => {
         <div className="container mx-auto px-2 pt-2 pb-4 space-y-1 border-t border-gray-200 bg-white">
           {mainNavigation.map(item => (
             <div key={item.label}>
-              <button
-                onClick={() => toggleSubmenu(item.label)}
-                className="w-full flex justify-between items-center px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-              >
-                {t(`navbar.${item.label.toLowerCase()}`)}
-                {item.children && (
+              {item.children ? (
+                <button
+                  aria-expanded={activeMenu === item.label}
+                  onClick={() => toggleSubmenu(item.label)}
+                  className="w-full flex justify-between items-center px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
+                >
+                  {t(`navbar.${item.label.toLowerCase()}`)}
                   <ChevronDown
                     className={`h-5 w-5 transition-transform ${
                       activeMenu === item.label ? 'transform rotate-180' : ''
                     }`}
                   />
-                )}
-              </button>
+                </button>
+              ) : (
+                <Link
+                  to={item.href}
+                  onClick={closeMenu}
+                  className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
+                >
+                  {t(`navbar.${item.label.toLowerCase()}`)}
+                </Link>
+              )}
               {item.children && activeMenu === item.label && (
                 <div className="pl-6 py-2 space-y-1 bg-gray-50">
                   {item.children.map(child => (
@@ -260,13 +275,14 @@ const Navbar: React.FC = () => {
               )}
             </div>
           ))}
-          <Link
-            to="/join-us"
-            onClick={closeMenu}
+          <a
+            href="https://bettergov.ph/join-us"
+            target="_blank"
+            rel="noreferrer"
             className="block px-4 py-2 text-base font-semibold text-primary-600 hover:bg-primary-50 hover:text-primary-700"
           >
             🚀 Join Us
-          </Link>
+          </a>
           <Link
             to="/about"
             onClick={closeMenu}
@@ -274,22 +290,21 @@ const Navbar: React.FC = () => {
           >
             About
           </Link>
-          {isMeilisearchEnabled && (
-            <Link
-              to="/search"
-              onClick={closeMenu}
+          {[
+            ['About BetterGov', 'https://bettergov.ph/about'],
+            ['Official Gov.ph', 'https://www.gov.ph'],
+            ['Hotlines', 'https://bettergov.ph/philippines/hotlines'],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
               className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
             >
-              Search
-            </Link>
-          )}
-          <Link
-            to="/sitemap"
-            onClick={closeMenu}
-            className="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary-500"
-          >
-            Sitemap
-          </Link>
+              {label}
+            </a>
+          ))}
           <div className="px-4 py-3 border-t border-gray-200">
             <div className="flex items-center">
               <Globe className="h-5 w-5 text-gray-800 mr-2" />

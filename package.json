@@ -15,6 +15,7 @@
     "convert-yaml": "node scripts/yaml-to-json.js",
     "dev:yaml": "npm run convert-yaml && npm run dev",
     "setup": "node scripts/setup-starter-kit.js",
+    "check:search": "node scripts/check-search.mjs",
     "index-content": "node scripts/index-content.mjs"
   },
   "lint-staged": {

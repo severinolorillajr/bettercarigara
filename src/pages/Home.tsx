@@ -1,6 +1,7 @@
 import Hero from '../components/sections/Hero';
 import ServicesSection from '../components/home/ServicesSection';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
+import SearchBox from '../components/SearchBox';
 import Previews from '../components/home/Previews';
 import SEO from '../components/SEO';
 
@@ -14,6 +15,9 @@ const Home: React.FC = () => {
       />
       <main className="flex-grow">
         <Hero />
+        <div className="container mx-auto max-w-3xl px-4 pt-8">
+          <SearchBox />
+        </div>
         <Previews />
         <ServicesSection />
         <GovernmentActivitySection />
